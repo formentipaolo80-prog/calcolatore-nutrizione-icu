@@ -103,6 +103,17 @@ svg{max-width:100%;height:auto;display:block}
 @media(max-width:620px){.app{padding:10px}.hero{padding:18px}.patient-grid,.formgrid,.formgrid.three,.formgrid.two,.metric-grid{grid-template-columns:1fr}.card{padding:13px}.metric strong{font-size:23px}.nav{top:0}.unit{top:34px}.rule{grid-template-columns:1fr;gap:4px}.rule b{margin-bottom:2px}}
 @media print{body{background:#fff}.hero,.nav,.actions{display:none}.patient,.card{box-shadow:none}.page{display:block!important;page-break-before:always}.page:first-of-type{page-break-before:auto}.app{max-width:none}.output{background:#fff!important;color:#000!important;border:1px solid #bbb}.output *{color:#000!important}}
 </style>
+<style>
+.na-entry{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0;background:var(--paper)}
+.na-entry select,.na-entry input{width:100%;min-width:0}
+.na-entry .na-head{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.na-entry .na-head>div{flex:1;min-width:190px}
+.na-entry .na-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:8px}
+.na-entry .na-fields label{font-size:12px;display:block}
+.na-entry .na-foot{font-size:12px;margin-top:8px;color:var(--muted)}
+.na-entry button{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px;color:var(--red)}
+.na-entry .na-result{font-weight:bold;color:var(--blue)}
+</style>
 </head>
 <body>
 <div class="app">
@@ -564,23 +575,27 @@ svg{max-width:100%;height:auto;display:block}
 
         <div class="card span-12">
           <h3>Bilancio 24 h di acqua, Na e K</h3>
-          <div class="table-wrap">
-            <table id="balanceTable">
-              <thead><tr><th>Flusso</th><th>Descrizione</th><th>Volume L</th><th>Na mmol/L</th><th>K mmol/L</th><th>Na+K mEq</th></tr></thead>
-              <tbody>
-                <tr data-flow="in"><td><span class="pill green">ENTRATA</span></td><td><input data-save id="inDesc1" value="Fluidi 1"></td><td><input data-save class="bal-vol" type="number" step="0.1" value="1"></td><td><input data-save class="bal-na" type="number" step="1" value="140"></td><td><input data-save class="bal-k" type="number" step="1" value="0"></td><td class="bal-eq">–</td></tr>
-                <tr data-flow="in"><td><span class="pill green">ENTRATA</span></td><td><input data-save id="inDesc2" value="Fluidi 2"></td><td><input data-save class="bal-vol" type="number" step="0.1" value="0"></td><td><input data-save class="bal-na" type="number" step="1" value="0"></td><td><input data-save class="bal-k" type="number" step="1" value="0"></td><td class="bal-eq">–</td></tr>
-                <tr data-flow="in"><td><span class="pill green">ENTRATA</span></td><td><input data-save id="inDesc3" value="Fluidi 3"></td><td><input data-save class="bal-vol" type="number" step="0.1" value="0"></td><td><input data-save class="bal-na" type="number" step="1" value="0"></td><td><input data-save class="bal-k" type="number" step="1" value="0"></td><td class="bal-eq">–</td></tr>
-                <tr data-flow="out"><td><span class="pill red">USCITA</span></td><td><input data-save id="outDesc1" value="Urine"></td><td><input data-save class="bal-vol" id="urineVolBalance" type="number" step="0.1" value="1"></td><td><input data-save class="bal-na" id="uNa" type="number" step="1" value="60"></td><td><input data-save class="bal-k" id="uK" type="number" step="1" value="30"></td><td class="bal-eq">–</td></tr>
-                <tr data-flow="out"><td><span class="pill red">USCITA</span></td><td><input data-save id="outDesc2" value="Drenaggi/GI"></td><td><input data-save class="bal-vol" type="number" step="0.1" value="0"></td><td><input data-save class="bal-na" type="number" step="1" value="0"></td><td><input data-save class="bal-k" type="number" step="1" value="0"></td><td class="bal-eq">–</td></tr>
-                <tr data-flow="out"><td><span class="pill red">USCITA</span></td><td><input data-save id="outDesc3" value="Altro"></td><td><input data-save class="bal-vol" type="number" step="0.1" value="0"></td><td><input data-save class="bal-na" type="number" step="1" value="0"></td><td><input data-save class="bal-k" type="number" step="1" value="0"></td><td class="bal-eq">–</td></tr>
-              </tbody>
-            </table>
-          </div>
-          <div class="formgrid" style="margin-top:12px">
+<div class="note" style="margin-bottom:10px">Inserire quantità effettivamente somministrate o perse nelle stesse 24 ore. I profili sono modificabili; non sono prescrizioni. Per farmaci premiscelati contare il sodio dell'intera sacca una sola volta. Per nutrizione/trasfusioni usare la composizione reale. Non duplicare solventi, lavaggi, reinfusioni o elettroliti già conteggiati.</div>
+<input type="hidden" id="naRowsV2" data-save>
+<div class="formgrid three">
+<div class="unitwrap"><label>Diuresi effettiva 24 h</label><input id="urineVolBalance" data-save type="number" min="0" step="0.01" placeholder="L"><span class="unit">L</span></div>
+<div class="unitwrap"><label>Na urinario (preferire raccolta 24 h)</label><input id="uNa" data-save type="number" min="0" step="0.1"><span class="unit">mmol/L</span></div>
+<div class="unitwrap"><label>K urinario (preferire raccolta 24 h)</label><input id="uK" data-save type="number" min="0" step="0.1"><span class="unit">mmol/L</span></div>
+</div>
+<div style="margin-top:16px"><h3>Entrate · fluidi, nutrizione, lavaggi</h3><div id="naFluidRows"></div><button type="button" class="btn secondary" onclick="naAdd('fluid')">+ Aggiungi fluido</button></div>
+<div style="margin-top:16px"><h3>Entrate · farmaci e antibiotici</h3><div id="naMedRows"></div><button type="button" class="btn secondary" onclick="naAdd('med')">+ Aggiungi farmaco</button><div class="sub">Quantità di farmaco espressa in unità della formulazione scelta. Per diluenti diversi, registrare il volume e gli elettroliti nelle righe fluidi senza duplicarli. Nessun suggerimento di dose o compatibilità.</div></div>
+<div style="margin-top:16px"><h3>Uscite · gastrointestinali, drenaggi e altre perdite</h3><div id="naLossRows"></div><button type="button" class="btn secondary" onclick="naAdd('loss')">+ Aggiungi perdita</button><div class="sub">Intervalli di concentrazione: range pubblicati o media ± DS, non intervalli di confidenza. Per aspirato enterale/nutrizionale misto e feci formate non stimare la concentrazione dal colore o dal peso totale. Solo volume realmente eliminato, al netto di eventuale reinfusione.</div></div>
+<div class="formgrid" style="margin-top:12px">
+<div class="unitwrap"><label>Na diretto aggiuntivo in entrata</label><input id="naDirectIn" data-save type="number" min="0" step="0.1" value="0"><span class="unit">mmol</span></div>
+<div class="unitwrap"><label>Na diretto aggiuntivo in uscita</label><input id="naDirectOut" data-save type="number" min="0" step="0.1" value="0"><span class="unit">mmol</span></div>
+<div class="unitwrap"><label>K diretto aggiuntivo in entrata</label><input id="kDirectIn" data-save type="number" min="0" step="0.1" value="0"><span class="unit">mmol</span></div>
+<div class="unitwrap"><label>K diretto aggiuntivo in uscita</label><input id="kDirectOut" data-save type="number" min="0" step="0.1" value="0"><span class="unit">mmol</span></div>
+</div>
+<div id="naBalanceDetails" class="note" style="margin-top:12px"></div>
+<details style="margin-top:10px"><summary>Fonti per profili e limiti</summary><p><a href="https://pubmed.ncbi.nlm.nih.gov/27616761/" target="_blank" rel="noopener">Kaptein et al., Clin Nephrol 2016, DOI 10.5414/CN108721</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12519348/" target="_blank" rel="noopener">Management of type 1 (acute) intestinal failure, 2025, tabella 2</a>; <a href="https://www.msdmanuals.com/professional/multimedia/table/composition-of-body-fluids" target="_blank" rel="noopener">MSD: composizione liquidi corporei</a>; <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6916518/" target="_blank" rel="noopener">Sodium Content of Intravenous Antibiotic Preparations, OFID 2019</a>. RCP/SmPC specifiche sono collegate nei singoli profili. Verificare sempre formulazione realmente disponibile in reparto.</p></details>          <div class="formgrid" style="margin-top:12px">
             <div class="unitwrap"><label>Perdite insensibili</label><input id="insensible" data-save type="number" min="0" step="0.1" value="0.8"><span class="unit">L/d</span></div>
-            <div class="unitwrap"><label>Na+K diretti in entrata</label><input id="directInNK" data-save type="number" step="1" value="0"><span class="unit">mEq</span></div>
-            <div class="unitwrap"><label>Na+K diretti in uscita</label><input id="directOutNK" data-save type="number" step="1" value="0"><span class="unit">mEq</span></div>
+            <div class="unitwrap"><label>Na+K diretti in entrata (legacy, non attribuibili)</label><input id="directInNK" data-save type="number" step="1" value="0"><span class="unit">mEq</span></div>
+            <div class="unitwrap"><label>Na+K diretti in uscita (legacy, non attribuibili)</label><input id="directOutNK" data-save type="number" step="1" value="0"><span class="unit">mEq</span></div>
             <div><label>TBW per stima Na finale</label><select id="naTBWMode" data-save><option value="auto">stimata</option><option value="manual">manuale</option></select></div>
             <div class="unitwrap"><label>TBW manuale</label><input id="naTBWManual" data-save type="number" min="5" step="0.5" value="45"><span class="unit">L</span></div>
           </div>
@@ -634,7 +649,7 @@ svg{max-width:100%;height:auto;display:block}
           <div class="ref"><b>Pennation angle e ICUAW</b><br>Formenti P, De Giorgis V, Coppola S, et al. <i>The possible predictive value of muscle ultrasound in the diagnosis of ICUAW in long-term critically ill patients.</i> J Crit Care. 2022;71:154104. Δ pennation RF T7–T1: AUC 0,82; OR 0,91 (95% CI 0,87–0,96); MRC-SS &lt;48 come riferimento clinico.</div>
           <div class="ref"><b>Ecografia muscolare</b><br>Materiale didattico “Ecografia muscolare · muscolo periferico in terapia intensiva”, Formenti: RF CSA, RF e VI thickness, QMLT, pennation angle, grayscale.</div>
           <div class="ref"><b>Calorimetria</b><br>Weir JB. New methods for calculating metabolic rate with special reference to protein metabolism. J Physiol. 1949. La stima VCO₂-only (VCO₂ × 8,19) è riportata anche nella linea guida ESPEN.</div>
-          <div class="ref"><b>Sodio</b><br>Modulo ricostruito dalla versione del progetto EGA: bilancio H₂O/Na/K, equivalente isotono, electrolyte-free water balance, CH₂Oe e simulatore Adrogué–Madias come stima orientativa.</div>
+          <div class="ref"><b>Sodio</b><br>Modulo aggiornato 15/12/2026. Profili per fluidi e farmaci con riferimenti, stime GI per origine e meccanismo, bilancio separato Na e K;  bilancio H₂O/Na/K, equivalente isotono, electrolyte-free water balance, CH₂Oe e simulatore Adrogué–Madias come stima orientativa.</div>
         </div>
       </div>
     </section>
@@ -1069,27 +1084,130 @@ function calcIntegrated(){
   else guide='<div class="note"><b>Recupero/post-ICU.</b> Obiettivo: recupero di funzione e massa con idratazione stabile; confrontare serialmente US, MRC/HGS e BIA con REE se clinicamente indicata.</div>';
   $('integratedTimingGuide').innerHTML=guide;
 }
+const NA_FLUIDS=[["custom","Personalizzata / nutrizione EN o PN / emoderivati",null,null,"","Inserire Na e K effettivi da etichetta, scheda o farmacia."],["ns","NaCl 0,9%",154,0,"","9 g NaCl/L; calcolo stechiometrico."],["half","NaCl 0,45%",77,0,"","4,5 g NaCl/L."],["hyper","NaCl 3%",513,0,"","30 g NaCl/L."],["d5","Glucosata 5% senza elettroliti",0,0,"","Verificare assenza di additivi."],["d10","Glucosata 10% senza elettroliti",0,0,"","Verificare assenza di additivi."],["water","Acqua enterale / lavaggi con acqua",0,0,"","Acqua senza elettroliti significativi."],["reid","Elettrolitica reidratante III Eurospital",140,10,"https://farmaco-info.it/elettrolitica-reidratante-140951/riassunto-delle-caratteristiche-del-prodotto","RCP, controllare formulazione."],["rl","Ringer lattato S.A.L.F.",132,5,"https://farmaco-info.it/ringer-lattato-s-a-l-f-143504/riassunto-delle-caratteristiche-del-prodotto","RCP, controllare formulazione."],["ra","Ringer acetato Fresenius Kabi",132,4,"https://www.torrinomedica.it/schede-farmaci/ringer_acetato/","RCP, controllare formulazione."],["pl","Plasma-Lyte 148",140,5,"https://www.medicines.org.uk/emc/product/1795/smpc","SmPC."],["alb20","Albumina 20% Alburex",140,null,"https://www.medicines.org.uk/emc/product/2985/smpc","Na da SmPC; K non dichiarato nella fonte, inserire da scheda locale."],["alb5","Albumina 5% / altra marca",null,null,"","Inserire concentrazioni specifiche della marca."],["bic84","NaHCO₃ 8,4%",1000,0,"","84 g/L = circa 1 mmol/mL."],["bic42","NaHCO₃ 4,2%",500,0,"","42 g/L = circa 0,5 mmol/mL."]];
+const NA_MEDS=[["custom","Farmaco personalizzato",null,"","Sodio per unità realmente somministrata."],["taz","Tazocin 4 g/0,5 g",261,"https://farmaco-info.it/tazocin-146628/riassunto-delle-caratteristiche-del-prodotto","RCP; non applicabile a tutti i generici."],["pip","Piperacillina/tazobactam 4 g/0,5 g (esempio generico USA)",216,"https://pmc.ncbi.nlm.nih.gov/articles/PMC6916518/","Valore indicativo; verificare RCP locale."],["mer","Meropenem 1 g polvere",90,"https://cima.aemps.es/cima/dochtml/ft/60640/FT_60640.html","SmPC Meronem; sodio intrinseco."],["ceftr","Ceftriaxone 1 g polvere",83,"https://pmc.ncbi.nlm.nih.gov/articles/PMC6916518/","Valore da tabella USA, verificare RCP."],["ceft","Ceftazidime 2 g polvere",108,"https://pmc.ncbi.nlm.nih.gov/articles/PMC6916518/","Valore da tabella USA, verificare RCP."],["cefep","Cefepime 2 g polvere",0,"https://pmc.ncbi.nlm.nih.gov/articles/PMC6916518/","Formulazione USA; verificare RCP."],["imi","Imipenem/cilastatina 500/500 mg polvere",37.5,"https://pmc.ncbi.nlm.nih.gov/articles/PMC6916518/","Valore da tabella USA, verificare RCP."],["erta","Ertapenem 1 g polvere",137,"https://pmc.ncbi.nlm.nih.gov/articles/PMC6916518/","Valore da tabella USA, verificare RCP."],["vanco","Vancomicina 1 g polvere",0,"https://pmc.ncbi.nlm.nih.gov/articles/PMC6916518/","Non premiscelata; verificare RCP."],["dapto","Daptomicina 500 mg polvere",0,"https://pmc.ncbi.nlm.nih.gov/articles/PMC6916518/","Formulazione USA; verificare RCP."],["lin","Linezolid 600 mg premiscelato",null,"https://pmc.ncbi.nlm.nih.gov/articles/PMC6916518/","Marca e formulazione determinanti: inserire Na totale della sacca, volume a parte."],["metro","Metronidazolo 500 mg premiscelato",null,"https://pmc.ncbi.nlm.nih.gov/articles/PMC6916518/","Inserire Na totale della sacca da RCP, volume a parte."]];
+const NA_LOSSES=[["custom","Personalizzata / misurata",null,null,null,null,"","Inserire concentrazioni misurate o documentate."],["gas","Aspirato gastrico non caratterizzato",40,14,20,60,"https://pmc.ncbi.nlm.nih.gov/articles/PMC12519348/","Valore centrale scelto come punto medio; miscela variabile."],["acid","Aspirato gastrico acido",44,14,32,56,"https://pubmed.ncbi.nlm.nih.gov/27616761/","Na media ± DS; K indicativo gastrico da review 2025."],["alk","Aspirato gastrico alcalino",55,14,42,68,"https://pubmed.ncbi.nlm.nih.gov/27616761/","Na media ± DS; K indicativo gastrico da review 2025."],["mixed","Aspirato gastrico biliare/misto",null,null,null,null,"https://pubmed.ncbi.nlm.nih.gov/27616761/","Il colore non quantifica Na. Misurare o inserire una stima esplicita, non assimilare a bile pura."],["bile","Drenaggio biliare diretto",145,5,120,209,"https://pmc.ncbi.nlm.nih.gov/articles/PMC12519348/","145 da review 2025; scenario 120–209 integra MSD e Kaptein (185 ±24). Non è un IC."],["pan","Drenaggio pancreatico",132,8,125,159,"https://pmc.ncbi.nlm.nih.gov/articles/PMC12519348/","Valore centrale review 2025; scenario esteso alla media+DS di Kaptein."],["jej","Fistola / stomia digiunale",140,5,100,140,"https://pmc.ncbi.nlm.nih.gov/articles/PMC12519348/","Range intestino tenue da MSD; centrale da review 2025."],["ile","Ileostomia recente / alto output",120,5,100,140,"https://pmc.ncbi.nlm.nih.gov/articles/PMC12519348/","Punto medio del range."],["ilea","Ileostomia adattata",75,5,50,100,"https://pmc.ncbi.nlm.nih.gov/articles/PMC12519348/","Punto medio del range."],["colo","Colostomia",60,15,60,60,"https://pmc.ncbi.nlm.nih.gov/articles/PMC12519348/","Valore orientativo senza range documentato."],["stool","Feci formate (solo acqua fecale)",30,45,20,40,"https://pmc.ncbi.nlm.nih.gov/articles/PMC12519348/","Usare volume di acqua fecale, NON grammi di feci totali; in alternativa perdita diretta misurata."],["diarr","Diarrea non caratterizzata",85,50,30,140,"https://pmc.ncbi.nlm.nih.gov/articles/PMC12519348/","Punto medio di range ampio; K molto variabile."],["osm","Diarrea osmotica",28,null,12,44,"https://pubmed.ncbi.nlm.nih.gov/27616761/","Na media ± DS; K da misurare/stimare separatamente."],["lact","Diarrea da lattulosio",26,null,7,45,"https://pubmed.ncbi.nlm.nih.gov/27616761/","Na media ± DS; K non ricavato dalla fonte."],["peg","Diarrea da PEG",13,null,6,20,"https://pubmed.ncbi.nlm.nih.gov/27616761/","Na media ± DS; K non ricavato dalla fonte."],["secret","Diarrea secretoria idiopatica",53,null,31,75,"https://pubmed.ncbi.nlm.nih.gov/27616761/","Na media ± DS; non attribuire solo dal colore/consistenza."],["sweat","Sudore quantificato",44,6,27,61,"https://pubmed.ncbi.nlm.nih.gov/27616761/","Na media ± DS; K indicativo da MSD. Non duplicare perdite insensibili."],["serous","Liquido pleurico/peritoneale",137,null,124,150,"https://pubmed.ncbi.nlm.nih.gov/27616761/","Na media ± DS; K da misurare."],["crrt","CRRT: flusso netto di elettroliti (manuale)",null,null,null,null,"","Non usare ultrafiltrazione netta × Na plasmatico come stima del bilancio di circuito; usare bilancio completo del circuito in mmol."]];
+const NA_LEGACY=[["inDesc1","anon_107","anon_108","anon_109","fluid"],["inDesc2","anon_111","anon_112","anon_113","fluid"],["inDesc3","anon_115","anon_116","anon_117","fluid"],["outDesc2","anon_123","anon_124","anon_125","loss"],["outDesc3","anon_127","anon_128","anon_129","loss"]];
+function naRowMath(type,o){
+ const v=x=>x===''||x===undefined||x===null||!Number.isFinite(Number(x))||Number(x)<0?NaN:Number(x);
+ const m=v(o.vol), vol=m/1000;
+ let na=v(o.na), k=v(o.k), low=v(o.low),high=v(o.high);
+ if(type==="med"){
+   const count=v(o.count),mg=v(o.mg),dn=v(o.na),dk=v(o.k);
+   const sodium=Number.isFinite(m)&&Number.isFinite(count)&&Number.isFinite(mg)&&(m===0||Number.isFinite(dn))?count*mg/22.989769+(m===0?0:vol*dn):NaN;
+   const pot=Number.isFinite(m)&&(m===0||Number.isFinite(dk))?(m===0?0:vol*dk):NaN;
+   return {vol,na:sodium,k:pot,low:sodium,high:sodium,drug:Number.isFinite(count)&&Number.isFinite(mg)?count*mg/22.989769:NaN};
+ }
+ if(m===0)return {vol:0,na:0,k:0,low:0,high:0};
+ if(type!=="loss"||!Number.isFinite(low)||!Number.isFinite(high)||low>na||high<na){low=na;high=na;}
+ return {vol,na:vol*na,k:vol*k,low:vol*low,high:vol*high};
+}
+function naSetup(){
+ const holder=$('naRowsV2');let data=[];
+ try{data=JSON.parse(holder.value||'[]');if(!Array.isArray(data))data=[];}catch{}
+ if(!holder.value){
+   try{
+    const old=JSON.parse(localStorage.getItem('icuNutritionToolkit')||'{}');
+    NA_LEGACY.forEach(([desc,v,a,k,type])=>{
+     const volume=Number(old[v]);
+     // do not migrate untouched example 1 L/140 Na; legacy rows must be checked
+     if(Number.isFinite(volume)&&volume>0&&!(desc==='inDesc1'&&volume===1&&Number(old[a])===140&&Number(old[k])===0&&old[desc]==='Fluidi 1')){
+      data.push({type,profile:'custom',desc:old[desc]||'Dato precedente',vol:String(volume*1000),na:old[a]??'',k:old[k]??'',low:'',high:''});
+     }
+    });
+    if(old.urineVolBalance==='1'&&old.uNa==='60'&&old.uK==='30'){$('urineVolBalance').value='';$('uNa').value='';$('uK').value='';}
+   }catch{}
+ }
+ for(const o of data)if(['fluid','med','loss'].includes(o.type))naAdd(o.type,o,false);
+}
+function naAdd(type,saved=null,run=true){
+ const catalog=type==='fluid'?NA_FLUIDS:type==='med'?NA_MEDS:NA_LOSSES;
+ const host=$(type==='fluid'?'naFluidRows':type==='med'?'naMedRows':'naLossRows');
+ const row=document.createElement('div');row.className='na-entry';row.dataset.kind=type;
+ const field=(key,label,placeholder='')=>`<div><label>${label}</label><input data-na="${key}" type="number" min="0" step="any" placeholder="${placeholder}"></div>`;
+ row.innerHTML='<div class="na-head"><div><label>Profilo</label><select data-na="profile"></select></div><div><label>Descrizione / marca (opz.)</label><input data-na="desc" placeholder="Specificare se necessario"></div><button type="button" data-remove>Rimuovi</button></div><div class="na-fields">'+
+ (type==='med'?field('count','Unità somministrate / 24 h')+field('mg','Na intrinseco mg/unità')+'<div><label>Solvente / veicolo</label><select data-na="diluent"><option value="custom">Personalizzato / premiscelato</option><option value="ns">NaCl 0,9%</option><option value="d5">Glucosata senza elettroliti</option></select></div>'+field('vol','Volume totale veicolo (mL)')+field('na','Na veicolo mmol/L')+field('k','K veicolo mmol/L'):
+ field('vol',type==='loss'?'Volume perso (mL)':'Volume somministrato (mL)')+field('na','Na mmol/L')+field('k','K mmol/L')+(type==='loss'?field('low','Na minimo scenario')+field('high','Na massimo scenario'):''))+
+ '</div><div class="na-foot"><span data-source></span> <a data-link target="_blank" rel="noopener" hidden>Fonte</a><div class="na-result" data-result></div></div>';
+ const find=k=>row.querySelector('[data-na="'+k+'"]');
+ catalog.forEach(p=>{const op=document.createElement('option');op.value=p[0];op.textContent=p[1];find('profile').append(op);});
+ const put=(key,value)=>{if(find(key))find(key).value=value??''};
+ const showSource=()=>{
+  const p=catalog.find(x=>x[0]===find('profile').value)||catalog[0];
+  const link=row.querySelector('[data-link]'),src=p[type==='med'?3:type==='loss'?6:4],note=p[type==='med'?4:type==='loss'?7:5];
+  row.querySelector('[data-source]').textContent=note;link.hidden=!src;if(src)link.href=src;
+ };
+ const apply=()=>{
+  const p=catalog.find(x=>x[0]===find('profile').value)||catalog[0];
+  if(type==='med')put('mg',p[2]);else{put('na',p[2]);put('k',p[3]);if(type==='loss'){put('low',p[4]);put('high',p[5]);}}
+  showSource();
+ };
+ find('profile').addEventListener('change',()=>{apply();recalc();});
+ if(type==='med')find('diluent').addEventListener('change',()=>{const v=find('diluent').value;put('na',v==='ns'?154:v==='d5'?0:'');put('k',v==='custom'?'':0);recalc();});
+ if(type==='loss')find('na').addEventListener('input',()=>{put('low','');put('high','');});
+ row.querySelector('[data-remove]').addEventListener('click',()=>{row.remove();recalc();});
+ host.append(row);
+ if(saved){for(const [k,v] of Object.entries(saved))put(k,v);showSource();}
+ else{apply();if(type==='med'){put('diluent','custom');}}
+ if(run)recalc();
+}
 function balanceRows(){
-  let vin=0,vout=0,nkin=0,nkout=0;
-  document.querySelectorAll('#balanceTable tbody tr').forEach(row=>{
-    const vol=parseFloat(row.querySelector('.bal-vol').value)||0, na=parseFloat(row.querySelector('.bal-na').value)||0,k=parseFloat(row.querySelector('.bal-k').value)||0,eq=vol*(na+k);
-    row.querySelector('.bal-eq').textContent=fmt(eq,0);
-    if(row.dataset.flow==='in'){vin+=vol;nkin+=eq}else{vout+=vol;nkout+=eq}
-  });
-  nkin+=n('directInNK');nkout+=n('directOutNK');
-  return {vin,vout,nkin,nkout};
+ const b={vin:0,vout:0,nain:0,naout:0,kin:0,kout:0,naoutLow:0,naoutHigh:0,drug:0,missing:[],badNa:false,badK:false,badVol:false};
+ const valid=x=>Number.isFinite(x)&&x>=0;
+ const read=id=>val(id);
+ const add=(side,z,label)=>{
+  const out=side==='out';
+  if(valid(z.vol))b[out?'vout':'vin']+=z.vol;else{b.badVol=true;b.missing.push(label+' volume');}
+  if(valid(z.na)){b[out?'naout':'nain']+=z.na;if(out){b.naoutLow+=z.low;b.naoutHigh+=z.high;}}
+  else{b.badNa=true;b.missing.push(label+' Na');}
+  if(valid(z.k))b[out?'kout':'kin']+=z.k;else{b.badK=true;b.missing.push(label+' K');}
+  if(!out&&valid(z.drug))b.drug+=z.drug;
+ };
+ const uv=read('urineVolBalance'),un=read('uNa'),uk=read('uK');
+ add('out',{vol:uv,na:uv===0?0:uv*un,k:uv===0?0:uv*uk,low:uv===0?0:uv*un,high:uv===0?0:uv*un},'Urine');
+ const stored=[];
+ document.querySelectorAll('.na-entry').forEach((row,i)=>{
+  const o={type:row.dataset.kind};row.querySelectorAll('[data-na]').forEach(el=>o[el.dataset.na]=el.value);
+  stored.push(o);
+  const z=naRowMath(o.type,o);
+  const name=row.querySelector('[data-na="profile"]').selectedOptions[0]?.textContent||'Riga '+(i+1);
+  add(o.type==='loss'?'out':'in',z,name);
+  row.querySelector('[data-result]').textContent='Na '+fmt(z.na,1)+' mmol · K '+fmt(z.k,1)+' mmol'+(o.type==='loss'&&Number.isFinite(z.low)&&z.low!==z.high?' · scenario Na '+fmt(z.low,1)+'–'+fmt(z.high,1)+' mmol':'')+(o.type==='med'?' · Na intrinseco '+fmt(z.drug,1)+' mmol':'');
+ });
+ $('naRowsV2').value=JSON.stringify(stored);
+ for(const [id,key] of [['naDirectIn','nain'],['naDirectOut','naout'],['kDirectIn','kin'],['kDirectOut','kout']]){
+  const x=read(id);if(valid(x)){b[key]+=x;if(key==='naout'){b.naoutLow+=x;b.naoutHigh+=x;}}
+  else{b.missing.push(id);if(key.startsWith('na'))b.badNa=true;else b.badK=true;}
+ }
+ const legacyIn=read('directInNK'),legacyOut=read('directOutNK');
+ const combinedUnknown=!valid(legacyIn)||!valid(legacyOut)||legacyIn!==0||legacyOut!==0;
+ b.nkin=b.nain+b.kin+(valid(legacyIn)?legacyIn:0);
+ b.nkout=b.naout+b.kout+(valid(legacyOut)?legacyOut:0);
+ if(!valid(legacyIn)||!valid(legacyOut)){b.badNa=true;b.badK=true;}
+ if(b.badNa||b.badK){b.nkin=NaN;b.nkout=NaN;}
+ if(b.badVol){b.vin=NaN;b.vout=NaN;}
+ const naComplete=!b.badNa&&!combinedUnknown,kComplete=!b.badK&&!combinedUnknown;
+ const naBal=naComplete?b.nain-b.naout:NaN,kBal=kComplete?b.kin-b.kout:NaN;
+ const sf=x=>Number.isFinite(x)?(x>=0?'+':'')+fmt(x,1):'non calcolabile';
+ const info=$('naBalanceDetails');info.replaceChildren();
+ const a=document.createElement('div');a.textContent='Na entrato '+fmt(b.nain,1)+' · Na perso '+fmt(b.naout,1)+' · Bilancio Na '+sf(naBal)+' mmol/24 h | K entrato '+fmt(b.kin,1)+' · K perso '+fmt(b.kout,1)+' · Bilancio K '+sf(kBal)+' mmol/24 h.';info.append(a);
+ const c=document.createElement('div');c.textContent='Na intrinseco dei farmaci registrati: '+fmt(b.drug,1)+' mmol ('+fmt(b.drug*22.989769,0)+' mg). '+(naComplete?'Scenario del bilancio Na: '+sf(b.nain-b.naoutHigh)+' a '+sf(b.nain-b.naoutLow)+' mmol/24 h (varia solo Na delle perdite selezionate).':'I totali parziali non equivalgono a bilancio completo.');info.append(c);
+ if(combinedUnknown){const d=document.createElement('div');d.textContent='Voci legacy Na+K non attribuibili: trasferirle nei campi Na o K separati e azzerare le voci legacy.';info.append(d);}
+ if(b.missing.length){const d=document.createElement('div');d.textContent='Dati mancanti/non validi: '+b.missing.join('; ')+'. Non interpretare i subtotali come bilancio completo.';info.append(d);}
+ const d=document.createElement('div');d.textContent='Controllare completezza delle registrazioni, raccolta urinaria, insensibili ed eventuale CRRT. Il range non include incertezza di volume, K o misure.';info.append(d);
+ return b;
 }
 function calcSodium(){
   const p=patient(),na=n('pNa'),gl=n('glucose'),bun=n('bun'),uosm=n('uOsm');
   const osm=2*na+gl/18+bun/2.8,ton=2*na+gl/18, cls=na<135?'Iponatriemia':na>145?'Ipernatriemia':'Normonatriemia';
   $('outNaClass').textContent=cls;$('outNaContext').textContent=`${$('volumeStatus').value}; ${$('naDuration').selectedOptions[0].text}; sintomi ${$('naSymptoms').selectedOptions[0].text}`;$('outOsm').textContent=fmt(osm,0);$('outTonicity').textContent=fmt(ton,0);$('outUosm').textContent=fmt(uosm,0);
   $('outUosmText').textContent=uosm<100?'urina molto diluita':uosm<300?'diluita/intermedia':'concentrata';
-  const b=balanceRows(),ins=n('insensible'),dV=b.vin-b.vout-ins,dNK=b.nkin-b.nkout,iso=na?dNK/na:0,efwb=dV-iso;
-  const uNa=n('uNa'),uK=n('uK'),uv=n('urineVolBalance'),ratio=na?(uNa+uK)/na:0,efwc=uv*(1-ratio);
+  const b=balanceRows(),ins=val('insensible'),dV=b.vin-b.vout-ins,dNK=b.nkin-b.nkout,iso=na?dNK/na:0,efwb=dV-iso;
+  const uNa=val('uNa'),uK=val('uK'),uv=val('urineVolBalance'),ratio=na>0&&uNa>=0&&uK>=0?(uNa+uK)/na:NaN,efwc=uv>=0?uv*(1-ratio):NaN;
   const tbw=$('naTBWMode').value==='manual'?n('naTBWManual'):p.tbw;
   const na0=n('pNa0')||na,pred=(tbw+dV)>0?((na0*tbw+dNK)/(tbw+dV)):NaN,obs=parseFloat($('pNaObserved').value),resid=Number.isFinite(obs)?obs-pred:NaN;
   $('outWaterBal').textContent=(dV>=0?'+':'')+fmt(dV,2)+' L';$('outNKBal').textContent=(dNK>=0?'+':'')+fmt(dNK,0);$('outIsoEq').textContent=(iso>=0?'+':'')+fmt(iso,2)+' L';$('outEFWB').textContent=(efwb>=0?'+':'')+fmt(efwb,2)+' L';$('outUrineRatio').textContent=fmt(ratio,2);$('outEFWC').textContent=(efwc>=0?'+':'')+fmt(efwc,2);$('outPredNa').textContent=fmt(pred,1);$('outNaResidual').textContent=Number.isFinite(resid)?((resid>=0?'+':'')+fmt(resid,1)):'–';
-  let dir=efwb>0.2?'Bilancio positivo di acqua libera elettrolitica: tendenza ad abbassare la natriemia.':efwb<-0.2?'Bilancio negativo di acqua libera elettrolitica: tendenza ad aumentare la natriemia.':'Bilancio di acqua libera elettrolitica vicino allo zero.';
+  let dir=!Number.isFinite(efwb)?'Bilancio incompleto: completare i dati prima di interpretare.':efwb>0.2?'Bilancio positivo di acqua libera elettrolitica: tendenza ad abbassare la natriemia.':efwb<-0.2?'Bilancio negativo di acqua libera elettrolitica: tendenza ad aumentare la natriemia.':'Bilancio di acqua libera elettrolitica vicino allo zero.';
   dir+=efwc>0.15?' Il rene sta eliminando acqua libera elettrolitica (CH₂Oe positivo), con tendenza ad aumentare il Na.':efwc<-0.15?' Il rene sta trattenendo acqua libera / eliminando urine relativamente ricche di elettroliti (CH₂Oe negativo), con tendenza ad abbassare il Na.':'';
   $('naDirection').textContent=dir;
   const deltaAD=(tbw+1)>0?((n('infNa')+n('infK')-na)/(tbw+1))*n('infVol'):NaN;$('outAdrogue').textContent=(deltaAD>=0?'+':'')+fmt(deltaAD,2)+' mmol/L';
@@ -1112,7 +1230,7 @@ document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',(
 }));
 document.addEventListener('input',e=>{if(e.target.matches('input,select'))recalc()});
 document.addEventListener('change',e=>{recalc()});
-loadState();recalc();
+loadState();naSetup();recalc();
 </script>
 </body>
 </html>
