@@ -114,7 +114,7 @@ svg{max-width:100%;height:auto;display:block}
 .na-entry button{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px;color:var(--red)}
 .na-entry .na-result{font-weight:bold;color:var(--blue)}
 </style>
-</head>
+<style>#dailyOverview .metric strong{font-size:clamp(19px,2.1vw,28px)} #dailyOverview .overview-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.final-energy-grid{margin-bottom:10px}@media(max-width:850px){#dailyOverview .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:380px){#dailyOverview .overview-grid{grid-template-columns:1fr}}.ref-heading{margin-top:22px!important;color:var(--blue);border-bottom:2px solid var(--line);padding-bottom:7px}.ref .small{display:block;margin-top:3px}</style></head>
 <body>
 <div class="app">
   <header class="hero">
@@ -122,7 +122,7 @@ svg{max-width:100%;height:auto;display:block}
       <div>
         <h1>Nutrizione ICU · Toolkit clinico</h1>
         <p>Calcolo nutrizionale senza calorimetria, bilancio azotato, calorimetria indiretta, BIVA, ecografia del quadricipite e disturbi del sodio.</p>
-        <div class="brand">edited by Paolo Formenti · versione HTML offline</div>
+        <div class="brand">edited by Paolo Formenti · aggiornamento 15/12/2026 · HTML offline</div>
       </div>
       <div class="actions">
         <button class="btn" onclick="window.print()">Stampa</button>
@@ -153,6 +153,7 @@ svg{max-width:100%;height:auto;display:block}
     </div>
   </section>
 
+<section class="card output" id="dailyOverview" style="margin-top:12px"><div class="kicker" style="color:#c8e2ef">Obiettivi nutrizionali · 24 ore</div><div class="metric-grid overview-grid"><div class="metric"><div class="k">Target calorico totale</div><strong id="topEnergyGross">–</strong><div class="sub">incluse kcal non nutrizionali</div></div><div class="metric"><div class="k">Target da EN / PN</div><strong id="topEnergyNet">–</strong><div class="sub">escluse calorie non nutrizionali</div></div><div class="metric"><div class="k">Target proteico</div><strong id="topProtein">–</strong><div class="sub">1,3 g/kg/die, progressivo</div></div><div class="metric"><div class="k">Calorie effettive totali</div><strong id="topActualEnergy">–</strong><div class="sub" id="topActualSub">EN + PN + calorie non nutrizionali</div></div></div><div id="topTargetContext" class="small" style="margin-top:9px"></div></section>
   <main>
     <section class="page active" id="page-nutrition">
       <div class="grid">
@@ -166,7 +167,7 @@ svg{max-width:100%;height:auto;display:block}
             <div class="metric"><div class="k">Adjusted BW</div><strong id="outAdjWeight">–</strong><div class="sub">IBW + 33% dell'eccesso</div></div>
           </div>
           <div class="metric" style="margin-top:10px"><div class="k">Peso usato dal calcolatore</div><strong id="outRefWeight">–</strong><div class="sub" id="outWeightLogic">–</div></div>
-          <div class="note" style="margin-top:12px">Regola del calcolatore del corso: <b>BMI ≤30 kg/m² → peso reale</b>; <b>BMI &gt;30 kg/m² → adjusted body weight</b>. L'Adjusted BW è calcolato come IBW + 0,33 × (peso reale − IBW).</div>
+          <div class="note" style="margin-top:12px">Regola operativa del calcolatore: <b>BMI ≤30 kg/m² → peso reale</b>; <b>BMI &gt;30 kg/m² → adjusted body weight</b>. L'Adjusted BW è calcolato come IBW + 0,33 × (peso reale − IBW).</div>
         </div>
 
         <div class="card output span-5">
@@ -264,11 +265,10 @@ svg{max-width:100%;height:auto;display:block}
         </div>
 
         <div class="card span-5">
-          <div class="kicker">6 · Proteine</div>
-          <h2>Target e apporto effettivo</h2>
-          <div class="formgrid two">
-            <div id="proteinENWrap" class="unitwrap"><label>Proteine da EN</label><input id="proteinEN" data-save type="number" min="0" step="1" value="0"><span class="unit">g/d</span></div>
-            <div id="proteinPNWrap" class="unitwrap hidden"><label>Proteine / aminoacidi da PN</label><input id="proteinPN" data-save type="number" min="0" step="1" value="0"><span class="unit">g/d</span></div>
+          <div class="kicker">6 · Apporti effettivi nelle 24 ore</div>
+          <h2>Calorie e proteine realmente somministrate</h2>
+          <div class="formgrid two"><div class="unitwrap" id="energyActualENWrap"><label>Calorie effettive da EN</label><input id="actualENKcal" data-save type="number" min="0" step="1" placeholder="kcal realmente erogate"><span class="unit">kcal/d</span></div><div class="unitwrap hidden" id="energyActualPNWrap"><label>Calorie effettive da PN</label><input id="actualPNKcal" data-save type="number" min="0" step="1" placeholder="kcal realmente erogate"><span class="unit">kcal/d</span></div><div id="proteinENWrap" class="unitwrap"><label>Proteine da EN</label><input id="proteinEN" data-save type="number" min="0" step="1" placeholder="g effettivi"><span class="unit">g/d</span></div>
+            <div id="proteinPNWrap" class="unitwrap hidden"><label>Proteine / aminoacidi da PN</label><input id="proteinPN" data-save type="number" min="0" step="1" placeholder="g effettivi"><span class="unit">g/d</span></div>
           </div>
           <div class="metric-grid" style="margin-top:12px;grid-template-columns:repeat(2,1fr)">
             <div class="metric"><div class="k">Target proteico</div><strong id="outProteinTarget">–</strong><div class="sub">1,3 g/kg/die sul peso di riferimento</div></div>
@@ -276,7 +276,7 @@ svg{max-width:100%;height:auto;display:block}
             <div class="metric"><div class="k">Copertura</div><strong id="outProteinCoverage">–</strong><div class="sub" id="outProteinDeficit">–</div></div>
             <div class="metric"><div class="k">Equivalente azoto</div><strong id="outProteinN">–</strong><div class="sub">proteine / 6,25</div></div>
           </div>
-          <div class="small" style="margin-top:8px">ESPEN indica 1,3 g/kg/die come target da raggiungere progressivamente; non definisce una percentuale proteica obbligatoria per ogni singolo giorno di ICU.</div>
+          <div class="small" style="margin-top:8px">Registrare l’intake reale, non quello prescritto. Inserire 0 solo se l’assenza di apporto è confermata; lasciare vuoto se sconosciuto. Il target proteico di 1,3 g/kg/die è da raggiungere progressivamente; non è una dose obbligatoria per ogni giorno.</div>
         </div>
 
         <div class="card span-7">
@@ -284,41 +284,41 @@ svg{max-width:100%;height:auto;display:block}
           <h2>Urea urinaria + variazione del pool corporeo di azoto</h2>
           <div class="formgrid three">
             <div><label>Input urinario</label><select id="urineNMode" data-save><option value="urea">Urea urine g/24 h</option><option value="uun">UUN g N/24 h</option></select></div>
-            <div class="unitwrap"><label id="urineNLabel">Urea urine</label><input id="urineNValue" data-save type="number" min="0" step="0.1" value="25"><span class="unit" id="urineNUnit">g/d</span></div>
-            <div><label>TBW per correzione del pool</label><select id="tbwMode" data-save><option value="excel">0,60 × peso reale · foglio Excel</option><option value="auto">Stima sesso/età</option><option value="manual">Manuale</option></select></div>
-            <div class="unitwrap"><label>Urea plasma ieri</label><input id="ureaYesterday" data-save type="number" min="0" step="1" value="50"><span class="unit">mg/dL</span></div>
-            <div class="unitwrap"><label>Urea plasma oggi</label><input id="ureaToday" data-save type="number" min="0" step="1" value="50"><span class="unit">mg/dL</span></div>
+            <div class="unitwrap"><label id="urineNLabel">Urea urine</label><input id="urineNValue" data-save type="number" min="0" step="0.1" placeholder="raccolta 24 h"><span class="unit" id="urineNUnit">g/d</span></div>
+            <div><label>TBW per correzione del pool</label><select id="tbwMode" data-save><option value="excel">0,60 × peso reale (stima convenzionale)</option><option value="auto">Stima sesso/età</option><option value="manual">Manuale</option></select></div>
+            <div class="unitwrap"><label>Urea plasma ieri</label><input id="ureaYesterday" data-save type="number" min="0" step="1" placeholder="urea, non BUN"><span class="unit">mg/dL</span></div>
+            <div class="unitwrap"><label>Urea plasma oggi</label><input id="ureaToday" data-save type="number" min="0" step="1" placeholder="urea, non BUN"><span class="unit">mg/dL</span></div>
             <div class="unitwrap"><label>TBW manuale</label><input id="tbwManual" data-save type="number" min="10" step="0.5" value="45"><span class="unit">L</span></div>
-            <div class="unitwrap"><label>Altre perdite di N misurate</label><input id="extraNLoss" data-save type="number" min="0" step="0.5" value="0"><span class="unit">g N/d</span></div>
+            <div class="unitwrap"><label>Perdite N non misurate (stima)</label><input id="baseNLoss" data-save type="number" min="0" step="0.1" value="4"><span class="unit">g N/d</span></div><div class="unitwrap"><label>Altre perdite di N misurate</label><input id="extraNLoss" data-save type="number" min="0" step="0.5" value="0"><span class="unit">g N/d</span></div>
           </div>
-          <div class="small" style="margin-top:8px">Il calcolo aggiunge 3 g N/die per perdite non urinarie. Il campo “altre perdite” consente di aggiungere perdite misurate o stimate non comprese nella raccolta urinaria, per esempio durante CRRT.</div>
+          <div class="small" style="margin-top:8px">La stima di 4 g N/die comprende azoto urinario non ureico e perdite extraurinarie ordinarie (modificabile; 3 g/d era il precedente valore del foglio). Aggiungere solo perdite ulteriori non già conteggiate, per esempio CRRT, fistole o ustioni. Urea plasmatica in mg/dL, non BUN. I dati devono riferirsi alle stesse 24 ore.</div>
         </div>
 
         <div class="card output span-12">
-          <div class="kicker" style="color:#c8e2ef">Risultato metabolico</div>
+          <div class="kicker" style="color:#c8e2ef">Risultato metabolico · 24 ore</div><h2>Bilancio energetico, proteico e azotato</h2><div class="metric-grid final-energy-grid"><div class="metric"><div class="k">Target calorico totale</div><strong id="finalEnergyTarget">–</strong><div class="sub">kcal/die; incluse calorie non nutrizionali</div></div><div class="metric"><div class="k">Calorie effettive totali</div><strong id="finalEnergyActual">–</strong><div class="sub" id="finalEnergyActualSub">EN + PN + non nutrizionali</div></div><div class="metric"><div class="k">Copertura energetica</div><strong id="finalEnergyCoverage">–</strong><div class="sub">rispetto al target del giorno</div></div><div class="metric"><div class="k">Scostamento energetico</div><strong id="finalEnergyGap">–</strong><div class="sub">intake − target del giorno</div></div></div><div id="finalEnergyContext" class="small" style="margin-bottom:12px"></div><div class="metric-grid final-energy-grid"><div class="metric"><div class="k">Target proteico</div><strong id="finalProteinTarget">–</strong><div class="sub">g/die · progressivo</div></div><div class="metric"><div class="k">Proteine effettive</div><strong id="finalProteinActual">–</strong><div class="sub" id="finalProteinActualSub">g/die</div></div><div class="metric"><div class="k">Copertura proteica</div><strong id="finalProteinCoverage">–</strong><div class="sub">rispetto al target</div></div><div class="metric"><div class="k">Scostamento proteico</div><strong id="finalProteinGap">–</strong><div class="sub">intake − target (non è il bilancio metabolico)</div></div></div><h3 style="margin-top:15px">Bilancio azotato e equivalente proteico</h3>
           <div class="metric-grid">
             <div class="metric"><div class="k">UUN</div><strong id="outUUN">–</strong><div class="sub">g N/die</div></div>
             <div class="metric"><div class="k">Δ pool azotato</div><strong id="outDeltaPool">–</strong><div class="sub">g N/die</div></div>
-            <div class="metric"><div class="k">Perdita N totale</div><strong id="outNLoss">–</strong><div class="sub">UUN + Δpool + 3 + extra</div></div>
+            <div class="metric"><div class="k">Perdita N totale</div><strong id="outNLoss">–</strong><div class="sub">UUN + Δpool + quota non misurata + extra</div></div>
             <div class="metric"><div class="k">Introito N</div><strong id="outNIntake">–</strong><div class="sub">proteine EN/PN / 6,25</div></div>
           </div>
           <div class="metric-grid" style="margin-top:9px">
             <div class="metric"><div class="k">Bilancio N</div><strong id="outNBalance">–</strong><div class="sub">g N/die</div></div>
-            <div class="metric"><div class="k">Bilancio proteico</div><strong id="outProteinBalance">–</strong><div class="sub">g proteine/die</div></div>
-            <div class="metric" style="grid-column:span 2"><div class="k">Grado di catabolismo</div><strong id="outCatabolism">–</strong><div class="sub" id="outCatabolicClass">–</div></div>
+            <div class="metric"><div class="k">Bilancio proteico</div><strong id="outProteinBalance">–</strong><div class="sub">N netto × 6,25; equivalente, non massa muscolare</div></div>
+            <div class="metric" style="grid-column:span 2"><div class="k">Classe operativa delle perdite N</div><strong id="outCatabolism">–</strong><div class="sub" id="outCatabolicClass">–</div></div>
           </div>
           <div id="nitrogenWarning" class="note" style="margin-top:12px;background:rgba(255,255,255,.1);border-left-color:#fff;color:#fff"></div>
         </div>
 
         <div class="card span-12">
-          <div class="kicker">Lettura rapida per il corso</div>
-          <div class="rule"><b>Peso</b><div>Il calcolatore usa il peso reale fino a BMI 30 e l'Adjusted BW oltre BMI 30, secondo la regola impostata per questo corso.</div></div>
+          <div class="kicker">Lettura clinica e assunzioni del calcolo</div>
+          <div class="rule"><b>Peso</b><div>Il calcolatore usa il peso reale fino a BMI 30 e l'Adjusted BW oltre BMI 30, secondo la regola operativa impostata.</div></div>
           <div class="rule"><b>Energia</b><div>20–25 kcal/kg/die sul peso di riferimento. La quota viene impostata automaticamente in base al giorno ICU: giorno 1 = 30%, giorno 2 = 50%, giorni 3–7 = 70%, dal giorno 8 = 100%. Le percentuali giornaliere sono una progressione didattica; ESPEN 2023 stabilisce il principio di progressione e, se si usano formule predittive, raccomanda un approccio ipocalorico nella prima settimana, con un tetto operativo intorno al 70% del fabbisogno stimato.</div></div>
           <div class="rule"><b>Nuova fase acuta</b><div>Una nuova sepsi/recrudescenza tardiva viene trattata dal calcolatore come un ritorno prudenziale alla fase acuta: se il paziente è stabilizzato, il target calorico viene limitato al 50% del fabbisogno stimato e poi rivalutato. Se si sospetta ipermetabolismo/VO₂ aumentato senza poterlo misurare, il programma non aumenta le calorie e mantiene un tetto del 70%: è una regola prudenziale didattica, non un cut-off ESPEN specifico. In shock non controllato la prescrizione automatica viene sospesa.</div></div>
           <div class="rule"><b>EN / PN</b><div>EN è la via preferita quando praticabile. Se EN è controindicata, la PN è prevista entro 3–7 giorni; in caso di EN insufficiente, la PN può essere usata come supplemento dopo aver tentato di ottimizzare la tolleranza enterale.</div></div>
           <div class="rule"><b>Proteine</b><div>Target 1,3 g/kg/die, da raggiungere progressivamente. L'apporto effettivo viene sommato da EN e PN e usato direttamente nel bilancio azotato.</div></div>
           <div class="rule"><b>Refeeding</b><div>Se durante avvio/incremento della nutrizione il fosfato è &lt;0,65 mmol/L oppure cala di &gt;0,16 mmol/L, il programma segnala refeeding hypophosphatemia secondo ESPEN 2023. In quel caso: P/K/Mg 2–3 volte/die con supplementazione se necessaria, restrizione dell'apporto energetico per 48 ore e successivo incremento graduale.</div></div>
-          <div class="rule"><b>Catabolismo</b><div>La classificazione assente/lieve/moderato/grave riproduce le soglie operative del foglio: &lt;5, 5–10, 10–15, &gt;15 g N/die di perdita totale.</div></div>
+          <div class="rule"><b>Catabolismo</b><div>Le classi delle perdite di N (&lt;5, 5–&lt;10, 10–&lt;15, ≥15 g N/die) sono convenzioni del foglio originario, non soglie validate per gravità del catabolismo. Il bilancio azotato è una stima e non misura direttamente perdita di muscolo.</div></div>
         </div>
       </div>
     </section>
@@ -332,7 +332,7 @@ svg{max-width:100%;height:auto;display:block}
             <div class="unitwrap"><label>VO₂</label><input id="vo2" data-save type="number" min="0" step="1" value="220"><span class="unit">mL/min</span></div>
             <div class="unitwrap"><label>VCO₂</label><input id="vco2" data-save type="number" min="0" step="1" value="180"><span class="unit">mL/min</span></div>
             <div class="unitwrap"><label>Azoto urinario (opzionale)</label><input id="calUN" data-save type="number" min="0" step="0.1" value="0"><span class="unit">g/d</span></div>
-            <div class="unitwrap"><label>Intake energetico attuale</label><input id="currentKcal" data-save type="number" min="0" step="10" value="1200"><span class="unit">kcal/d</span></div>
+            <div class="unitwrap"><label>Intake energetico totale (calorimetria, indipendente)</label><input id="currentKcal" data-save type="number" min="0" step="10" value="1200"><span class="unit">kcal/d</span></div>
           </div>
           <div class="note" style="margin-top:12px">Weir: EE = 1,44 × (3,941 × VO₂ + 1,106 × VCO₂) − 2,17 × N urinario. Se l'azoto non è disponibile, il termine correttivo viene omesso.</div>
         </div>
@@ -727,18 +727,49 @@ function rangeText(a,b,unit='kcal'){
   if(!Number.isFinite(a)||!Number.isFinite(b)) return '–';
   return Math.abs(a-b)<1?`${fmt(b,0)} ${unit}`:`${fmt(a,0)}–${fmt(b,0)} ${unit}`;
 }
-function proteinDelivered(){
-  const route=$('nutritionRoute')?.value||'en';
-  const en=n('proteinEN'), pn=n('proteinPN');
-  if(route==='en') return {total:en,en,pn:0};
-  if(route==='pn') return {total:pn,en:0,pn};
-  return {total:en+pn,en,pn};
+
+function deliveredByRoute(enId,pnId){
+ const route=$('nutritionRoute').value;
+ const clean=x=>Number.isFinite(x)&&x>=0?x:NaN;
+ const en=route==='pn'?0:clean(val(enId)),pn=route==='en'?0:clean(val(pnId));
+ return {en,pn,total:en+pn};
 }
+function signedValue(x,d=0){return Number.isFinite(x)?(x>=0?'+':'')+fmt(x,d):'–';}
+function actualTargetMath(actual,low,high){
+ if(![actual,low,high].every(Number.isFinite)||low<0||high<low)return {lowGap:NaN,highGap:NaN,minCov:NaN,maxCov:NaN};
+ return {lowGap:actual-high,highGap:actual-low,minCov:high>0?actual/high:NaN,maxCov:low>0?actual/low:NaN};
+}
+function updateDailySummary(p,policy,rf,lo,hi,netLo,netHi,nonNutri,protTarget,prot){
+ const actual=deliveredByRoute('actualENKcal','actualPNKcal'),total=actual.total+nonNutri,blocked=policy.blocked||rf.active;
+ const reason=policy.blocked?'Shock non controllato: target automatico sospeso.':rf.active?'Refeeding hypophosphatemia: restrizione energetica per 48 h; target automatico sospeso.':'Giorno ICU '+p.day+' · '+policy.sub+' · peso di riferimento '+fmt(p.ref,1)+' kg.';
+ const target=blocked?'Da rivalutare':rangeText(lo,hi,'kcal/d'),net=blocked?'Da rivalutare':rangeText(netLo,netHi,'kcal/d');
+ const g=blocked?actualTargetMath(NaN,lo,hi):actualTargetMath(total,lo,hi);
+ const cov=Number.isFinite(g.minCov)&&Number.isFinite(g.maxCov)?pct(g.minCov)+(Math.abs(g.maxCov-g.minCov)<.005?'':'–'+pct(g.maxCov)):'–';
+ const gap=Number.isFinite(g.lowGap)&&Number.isFinite(g.highGap)?signedValue(g.lowGap)+(Math.abs(g.highGap-g.lowGap)<1?'':' / '+signedValue(g.highGap))+' kcal/d':'–';
+ const aText=Number.isFinite(total)?fmt(total,0)+' kcal/d':'Non inserite',components='EN '+fmt(actual.en,0)+' · PN '+fmt(actual.pn,0)+' · non nutr. '+fmt(nonNutri,0)+' kcal';
+ const proteinText=Number.isFinite(protTarget)&&protTarget>0?fmt(protTarget,0)+' g/d':'–';
+ $('topEnergyGross').textContent=target;$('topEnergyNet').textContent=net;$('topProtein').textContent=proteinText;$('topActualEnergy').textContent=aText;$('topActualSub').textContent=components;
+ $('topTargetContext').textContent=reason+' · Target proteico teorico da raggiungere progressivamente.';
+ $('finalEnergyTarget').textContent=target;$('finalEnergyActual').textContent=aText;$('finalEnergyActualSub').textContent=components;$('finalEnergyCoverage').textContent=cov;$('finalEnergyGap').textContent=gap;
+ $('finalEnergyContext').textContent=reason+' Lo scostamento rispetto al target non coincide con il bilancio energetico fisiologico (intake − dispendio misurato). Il range esprime i due estremi del target, non un intervallo di confidenza.';
+ $('finalProteinTarget').textContent=proteinText;$('finalProteinActual').textContent=Number.isFinite(prot.total)?fmt(prot.total,0)+' g/d':'Non inserite';$('finalProteinActualSub').textContent='EN '+fmt(prot.en,0)+' · PN '+fmt(prot.pn,0)+' g';$('finalProteinCoverage').textContent=Number.isFinite(prot.total)&&protTarget>0?pct(prot.total/protTarget):'–';$('finalProteinGap').textContent=Number.isFinite(prot.total)&&protTarget>0?signedValue(prot.total-protTarget)+' g/d':'–';
+}
+function nitrogenMath({raw,mode,urea0,urea1,tbw,base,extra,protein}){
+ const valid=x=>Number.isFinite(x)&&x>=0;
+ const uun=valid(raw)?(mode==='urea'?raw*.4665:raw):NaN;
+ const pool=valid(urea0)&&valid(urea1)&&valid(tbw)&&tbw>0?(urea1-urea0)*.004665*tbw:NaN;
+ const loss=valid(base)&&valid(extra)?uun+pool+base+extra:NaN;
+ const intake=valid(protein)?protein/6.25:NaN,balance=intake-loss;
+ return {uun,pool,loss,intake,balance,proteinBalance:balance*6.25};
+}
+function proteinDelivered(){return deliveredByRoute("proteinEN","proteinPN");}
 function updateRouteVisibility(){
   const route=$('nutritionRoute')?.value||'en';
   $('enShareField')?.classList.toggle('hidden',route!=='combo');
   $('proteinENWrap')?.classList.toggle('hidden',route==='pn');
   $('proteinPNWrap')?.classList.toggle('hidden',route==='en');
+  $('energyActualENWrap')?.classList.toggle('hidden',route==='pn');
+  $('energyActualPNWrap')?.classList.toggle('hidden',route==='en');
 }
 
 function refeedingStatus(){
@@ -881,6 +912,7 @@ function calcNutrition(){
   $('outRouteName').textContent=routeName;
   $('outRouteShort').textContent=routeShort;
   if(rf.active) routeMsg += ' Refeeding hypophosphatemia: questo target numerico resta un riferimento teorico; ridurre l’apporto energetico per 48 ore prima di riprendere una progressione graduale.';
+  if(rf.active&&!policy.blocked){for(const id of ['outEnergyPlanned','outEnergyNet','outMetabolicTarget','outENPrescription','outPNPrescription','outRouteTotal'])$(id).textContent='Da rivalutare';$('outRouteName').textContent='Refeeding';$('outRouteShort').textContent='target automatico sospeso';routeMsg='Refeeding hypophosphatemia: restringere l’energia per 48 ore e rivalutare clinicamente; nessuna quantità EN/PN automatica.';}
   $('routeNote').textContent=routeMsg;
   $('routeNote').className='note'+(policy.blocked||rf.active?' danger':((route==='combo'&&n('enAvailableKcal')>netHigh+1)?' warn':''));
 
@@ -891,46 +923,25 @@ function calcNutrition(){
   $('outProteinSources').textContent=route==='en'?`EN ${fmt(prot.en,0)} g`:route==='pn'?`PN ${fmt(prot.pn,0)} g`:`EN ${fmt(prot.en,0)} + PN ${fmt(prot.pn,0)} g`;
   $('outProteinCoverage').textContent=pct(protTarget?prot.total/protTarget:0);
   const protDelta=prot.total-protTarget;
-  $('outProteinDeficit').textContent=(protDelta>=0?'eccedenza ':'deficit ')+fmt(Math.abs(protDelta),0)+' g/d';
+  $('outProteinDeficit').textContent=Number.isFinite(protDelta)?(protDelta>=0?'eccedenza ':'deficit ')+fmt(Math.abs(protDelta),0)+' g/d':'apporto non inserito';
   $('outProteinN').textContent=fmt(prot.total/6.25,1)+' g N/d';
+  updateDailySummary(p,policy,rf,plannedLow,plannedHigh,netLow,netHigh,nonNutri,protTarget,prot);
   calcNitrogen();
 }
 function calcNitrogen(){
-  const p=patient(), mode=$('urineNMode').value, raw=n('urineNValue');
-  $('urineNLabel').textContent=mode==='urea'?'Urea urine':'UUN';
-  $('urineNUnit').textContent=mode==='urea'?'g/d':'g N/d';
-  const uun=mode==='urea'?raw*0.4665:raw;
-  const tbwMode=$('tbwMode').value;
-  const tbw=tbwMode==='manual'?n('tbwManual'):(tbwMode==='excel'?p.w*0.60:p.tbw);
-  const ny=(n('ureaYesterday')*0.4665)/100;
-  const nt=(n('ureaToday')*0.4665)/100;
-  const deltaPool=(nt-ny)*tbw;
-  const extra=n('extraNLoss');
-  const nloss=uun+deltaPool+3+extra;
-  const prot=proteinDelivered();
-  const nIntake=prot.total/6.25;
-  const nb=nIntake-nloss;
-
-  $('outUUN').textContent=fmt(uun,1);
-  $('outDeltaPool').textContent=(deltaPool>=0?'+':'')+fmt(deltaPool,1);
-  $('outNLoss').textContent=fmt(nloss,1);
-  $('outNIntake').textContent=fmt(nIntake,1);
-  $('outNBalance').textContent=(nb>=0?'+':'')+fmt(nb,1);
-  $('outProteinBalance').textContent=(nb>=0?'+':'')+fmt(nb*6.25,0);
-
-  let c,detail;
-  if(nloss<5){c='ASSENTE';detail='<5 g N/die';}
-  else if(nloss<10){c='LIEVE';detail='5–10 g N/die';}
-  else if(nloss<15){c='MODERATO';detail='10–15 g N/die';}
-  else{c='GRAVE';detail='>15 g N/die';}
-  $('outCatabolism').textContent=c;
-  $('outCatabolicClass').textContent=`${detail} · classificazione operativa del foglio`;
-
-  const crtt=n('citrateMmolH')>0;
-  let warn=`TBW usata ${fmt(tbw,1)} L; Δ pool N ${deltaPool>=0?'+':''}${fmt(deltaPool,1)} g/d; perdite non urinarie fisse 3 g N/d.`;
-  if(crtt && extra<=0) warn+=' È presente citrato da CRRT ma non sono state aggiunte perdite azotate extracorporee: il bilancio può sottostimare le perdite di N.';
-  else if(extra>0) warn+=` Perdite N aggiuntive inserite: ${fmt(extra,1)} g/d.`;
-  $('nitrogenWarning').textContent=warn;
+ const p=patient(),mode=$('urineNMode').value;
+ $('urineNLabel').textContent=mode==='urea'?'Urea urine':'UUN';$('urineNUnit').textContent=mode==='urea'?'g/d':'g N/d';
+ const tbwMode=$('tbwMode').value,tbw=tbwMode==='manual'?val('tbwManual'):(tbwMode==='excel'?p.w*.60:p.tbw);
+ const base=val('baseNLoss'),extra=val('extraNLoss'),prot=proteinDelivered();
+ const z=nitrogenMath({raw:val('urineNValue'),mode,urea0:val('ureaYesterday'),urea1:val('ureaToday'),tbw,base,extra,protein:prot.total});
+ $('outUUN').textContent=fmt(z.uun,1);$('outDeltaPool').textContent=signedValue(z.pool,1);$('outNLoss').textContent=fmt(z.loss,1);$('outNIntake').textContent=fmt(z.intake,1);$('outNBalance').textContent=signedValue(z.balance,1);$('outProteinBalance').textContent=signedValue(z.proteinBalance,0);
+ let c='NON CALCOLABILE',detail='Dati incompleti';
+ if(Number.isFinite(z.loss)&&z.loss>=0){if(z.loss<5){c='BASSE';detail='<5 g N/die';}else if(z.loss<10){c='LIEVI';detail='5–<10 g N/die';}else if(z.loss<15){c='MODERATE';detail='10–<15 g N/die';}else{c='ELEVATE';detail='≥15 g N/die';}}
+ $('outCatabolism').textContent=c;$('outCatabolicClass').textContent=detail+' · convenzione non validata';
+ let warn='TBW '+fmt(tbw,1)+' L; Δ pool '+signedValue(z.pool,1)+' g N/d; quota non misurata '+fmt(base,1)+' g N/d. ';
+ if(!Number.isFinite(z.balance))warn+='Bilancio non disponibile: completare apporto proteico, raccolta urinaria e urea plasmatica nei due giorni. ';else warn+='Bilancio proteico = bilancio N × 6,25; non equivale a perdita di muscolo né indica automaticamente la dose da somministrare. ';
+ if(n('citrateMmolH')>0&&!(extra>0))warn+='Presente citrato da CRRT: verificare perdite azotate extracorporee non conteggiate. ';if(extra>0)warn+='Perdite aggiuntive '+fmt(extra,1)+' g N/d. ';if(z.loss<0)warn+='Perdita totale stimata negativa: ricontrollare pool, raccolta e variazioni di TBW. ';
+ $('nitrogenWarning').textContent=warn;
 }
 function calcCalorimetry(){
   const vo2=n('vo2'), vco2=n('vco2'), un=n('calUN');
