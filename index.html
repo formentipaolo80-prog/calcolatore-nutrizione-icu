@@ -114,7 +114,11 @@ svg{max-width:100%;height:auto;display:block}
 .na-entry button{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px;color:var(--red)}
 .na-entry .na-result{font-weight:bold;color:var(--blue)}
 </style>
-<style>#dailyOverview .metric strong{font-size:clamp(19px,2.1vw,28px)} #dailyOverview .overview-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.final-energy-grid{margin-bottom:10px}@media(max-width:850px){#dailyOverview .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:380px){#dailyOverview .overview-grid{grid-template-columns:1fr}}.ref-heading{margin-top:22px!important;color:var(--blue);border-bottom:2px solid var(--line);padding-bottom:7px}.ref .small{display:block;margin-top:3px}</style></head>
+<style>#dailyOverview .metric strong{font-size:clamp(19px,2.1vw,28px)} #dailyOverview .overview-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.final-energy-grid{margin-bottom:10px}@media(max-width:850px){#dailyOverview .overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:380px){#dailyOverview .overview-grid{grid-template-columns:1fr}}.ref-heading{margin-top:22px!important;color:var(--blue);border-bottom:2px solid var(--line);padding-bottom:7px}.ref .small{display:block;margin-top:3px}
+.chart-copy{margin-top:12px;padding:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);border-radius:12px}
+.chart-copy textarea{width:100%;min-height:145px;resize:vertical;border:1px solid rgba(255,255,255,.35);background:#fff;color:var(--ink);border-radius:9px;padding:10px 11px;line-height:1.45}
+.chart-copy-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}.chart-copy-actions button{border:1px solid #fff;background:#fff;color:var(--blue);border-radius:9px;padding:8px 11px;font-weight:800}.chart-copy-actions .small{color:#dcebf6}
+</style></head>
 <body>
 <div class="app">
   <header class="hero">
@@ -122,7 +126,7 @@ svg{max-width:100%;height:auto;display:block}
       <div>
         <h1>Nutrizione ICU · Toolkit clinico</h1>
         <p>Calcolo nutrizionale senza calorimetria, bilancio azotato, calorimetria indiretta, BIVA, ecografia del quadricipite e disturbi del sodio.</p>
-        <div class="brand">edited by Paolo Formenti · aggiornamento 15/12/2026 · HTML offline</div>
+        <div class="brand">edited by Paolo Formenti · aggiornamento 17/12/2026 · HTML offline</div>
       </div>
       <div class="actions">
         <button class="btn" onclick="window.print()">Stampa</button>
@@ -299,15 +303,21 @@ svg{max-width:100%;height:auto;display:block}
           <div class="metric-grid">
             <div class="metric"><div class="k">UUN</div><strong id="outUUN">–</strong><div class="sub">g N/die</div></div>
             <div class="metric"><div class="k">Δ pool azotato</div><strong id="outDeltaPool">–</strong><div class="sub">g N/die</div></div>
-            <div class="metric"><div class="k">Perdita N totale</div><strong id="outNLoss">–</strong><div class="sub">UUN + Δpool + quota non misurata + extra</div></div>
+            <div class="metric"><div class="k">Perdita azotata totale</div><strong id="outNLoss">–</strong><div class="sub">UUN + Δpool + quota non misurata + extra</div></div>
             <div class="metric"><div class="k">Introito N</div><strong id="outNIntake">–</strong><div class="sub">proteine EN/PN / 6,25</div></div>
           </div>
           <div class="metric-grid" style="margin-top:9px">
-            <div class="metric"><div class="k">Bilancio N</div><strong id="outNBalance">–</strong><div class="sub">g N/die</div></div>
-            <div class="metric"><div class="k">Bilancio proteico</div><strong id="outProteinBalance">–</strong><div class="sub">N netto × 6,25; equivalente, non massa muscolare</div></div>
-            <div class="metric" style="grid-column:span 2"><div class="k">Classe operativa delle perdite N</div><strong id="outCatabolism">–</strong><div class="sub" id="outCatabolicClass">–</div></div>
+            <div class="metric"><div class="k">Bilancio azotato</div><strong id="outNBalance">–</strong><div class="sub">introito N − perdita N totale</div></div>
+            <div class="metric"><div class="k">Bilancio proteico</div><strong id="outProteinBalance">–</strong><div class="sub">bilancio N × 6,25; equivalente</div></div>
+            <div class="metric"><div class="k">Perdita proteica equivalente</div><strong id="outProteinLoss">–</strong><div class="sub">perdita N totale × 6,25</div></div>
+            <div class="metric"><div class="k">Classificazione del catabolismo</div><strong id="outCatabolism">–</strong><div class="sub" id="outCatabolicClass">basata sulla perdita azotata totale</div></div>
           </div>
           <div id="nitrogenWarning" class="note" style="margin-top:12px;background:rgba(255,255,255,.1);border-left-color:#fff;color:#fff"></div>
+          <div class="chart-copy">
+            <div class="kicker" style="color:#c8e2ef">Testo per cartella clinica</div>
+            <textarea id="chartSummaryText" readonly aria-label="Riepilogo nutrizionale da copiare in cartella"></textarea>
+            <div class="chart-copy-actions"><button type="button" onclick="copyClinicalSummary()">Copia testo per cartella</button><span id="copySummaryStatus" class="small"></span></div>
+          </div>
         </div>
 
         <div class="card span-12">
@@ -318,7 +328,7 @@ svg{max-width:100%;height:auto;display:block}
           <div class="rule"><b>EN / PN</b><div>EN è la via preferita quando praticabile. Se EN è controindicata, la PN è prevista entro 3–7 giorni; in caso di EN insufficiente, la PN può essere usata come supplemento dopo aver tentato di ottimizzare la tolleranza enterale.</div></div>
           <div class="rule"><b>Proteine</b><div>Target 1,3 g/kg/die, da raggiungere progressivamente. L'apporto effettivo viene sommato da EN e PN e usato direttamente nel bilancio azotato.</div></div>
           <div class="rule"><b>Refeeding</b><div>Se durante avvio/incremento della nutrizione il fosfato è &lt;0,65 mmol/L oppure cala di &gt;0,16 mmol/L, il programma segnala refeeding hypophosphatemia secondo ESPEN 2023. In quel caso: P/K/Mg 2–3 volte/die con supplementazione se necessaria, restrizione dell'apporto energetico per 48 ore e successivo incremento graduale.</div></div>
-          <div class="rule"><b>Catabolismo</b><div>Le classi delle perdite di N (&lt;5, 5–&lt;10, 10–&lt;15, ≥15 g N/die) sono convenzioni del foglio originario, non soglie validate per gravità del catabolismo. Il bilancio azotato è una stima e non misura direttamente perdita di muscolo.</div></div>
+          <div class="rule"><b>Catabolismo</b><div>La classificazione riprende la convenzione del foglio originario ed è applicata alla <b>perdita azotata totale</b>, non al bilancio azotato: normale &lt;5, lieve 5–&lt;10, intermedio 10–15, grave &gt;15 g N/die. Queste soglie sono operative/didattiche e non costituiscono cut-off validati di gravità clinica. La perdita proteica riportata è l'equivalente della perdita di N × 6,25 e non corrisponde direttamente a massa muscolare persa.</div></div>
         </div>
       </div>
     </section>
@@ -914,16 +924,42 @@ function calcNitrogen(){
  const p=patient(),mode=$('urineNMode').value;
  $('urineNLabel').textContent=mode==='urea'?'Urea urine':'UUN';$('urineNUnit').textContent=mode==='urea'?'g/d':'g N/d';
  const tbwMode=$('tbwMode').value,tbw=tbwMode==='manual'?val('tbwManual'):(tbwMode==='excel'?p.w*.60:p.tbw);
- const base=val('baseNLoss'),extra=val('extraNLoss'),prot=proteinDelivered();
+ const base=val('baseNLoss'),extra=val('extraNLoss'),prot=proteinDelivered(),kcal=deliveredByRoute('actualENKcal','actualPNKcal');
  const z=nitrogenMath({raw:val('urineNValue'),mode,urea0:val('ureaYesterday'),urea1:val('ureaToday'),tbw,base,extra,protein:prot.total});
- $('outUUN').textContent=fmt(z.uun,1);$('outDeltaPool').textContent=signedValue(z.pool,1);$('outNLoss').textContent=fmt(z.loss,1);$('outNIntake').textContent=fmt(z.intake,1);$('outNBalance').textContent=signedValue(z.balance,1);$('outProteinBalance').textContent=signedValue(z.proteinBalance,0);
- let c='NON CALCOLABILE',detail='Dati incompleti';
- if(Number.isFinite(z.loss)&&z.loss>=0){if(z.loss<5){c='BASSE';detail='<5 g N/die';}else if(z.loss<10){c='LIEVI';detail='5–<10 g N/die';}else if(z.loss<15){c='MODERATE';detail='10–<15 g N/die';}else{c='ELEVATE';detail='≥15 g N/die';}}
- $('outCatabolism').textContent=c;$('outCatabolicClass').textContent=detail+' · convenzione non validata';
+ const proteinLoss=Number.isFinite(z.loss)?z.loss*6.25:NaN;
+ $('outUUN').textContent=fmt(z.uun,1);$('outDeltaPool').textContent=signedValue(z.pool,1);$('outNLoss').textContent=fmt(z.loss,1);$('outNIntake').textContent=fmt(z.intake,1);$('outNBalance').textContent=signedValue(z.balance,1);$('outProteinBalance').textContent=signedValue(z.proteinBalance,0);$('outProteinLoss').textContent=Number.isFinite(proteinLoss)?fmt(proteinLoss,0):'–';
+ let c='NON CALCOLABILE',detail='dati incompleti';
+ if(Number.isFinite(z.loss)&&z.loss>=0){
+   if(z.loss<5){c='NORMALE';detail='<5 g N/die';}
+   else if(z.loss<10){c='LIEVE';detail='5–<10 g N/die';}
+   else if(z.loss<=15){c='INTERMEDIO';detail='10–15 g N/die';}
+   else{c='GRAVE';detail='>15 g N/die';}
+ }
+ $('outCatabolism').textContent=c;$('outCatabolicClass').textContent=detail+' · sulla perdita azotata totale, non sul bilancio';
  let warn='TBW '+fmt(tbw,1)+' L; Δ pool '+signedValue(z.pool,1)+' g N/d; quota non misurata '+fmt(base,1)+' g N/d. ';
- if(!Number.isFinite(z.balance))warn+='Bilancio non disponibile: completare apporto proteico, raccolta urinaria e urea plasmatica nei due giorni. ';else warn+='Bilancio proteico = bilancio N × 6,25; non equivale a perdita di muscolo né indica automaticamente la dose da somministrare. ';
+ if(!Number.isFinite(z.balance))warn+='Bilancio non disponibile: completare apporto proteico, raccolta urinaria e urea plasmatica nei due giorni. ';else warn+='La classificazione del catabolismo usa la perdita azotata totale; il bilancio azotato dipende anche dall\'introito. La perdita e il bilancio proteico sono equivalenti calcolati × 6,25 e non misure dirette della massa muscolare. ';
  if(n('citrateMmolH')>0&&!(extra>0))warn+='Presente citrato da CRRT: verificare perdite azotate extracorporee non conteggiate. ';if(extra>0)warn+='Perdite aggiuntive '+fmt(extra,1)+' g N/d. ';if(z.loss<0)warn+='Perdita totale stimata negativa: ricontrollare pool, raccolta e variazioni di TBW. ';
  $('nitrogenWarning').textContent=warn;
+ const kcalText=Number.isFinite(kcal.total)?fmt(kcal.total,0)+' kcal/24 h da EN/PN':'non inserito';
+ const proteinText=Number.isFinite(prot.total)?fmt(prot.total,0)+' g/24 h':'non inserite';
+ const nInputText=Number.isFinite(z.intake)?fmt(z.intake,1)+' g N/24 h':'non calcolabile';
+ const nLossText=Number.isFinite(z.loss)?fmt(z.loss,1)+' g N/24 h':'non calcolabile';
+ const pLossText=Number.isFinite(proteinLoss)?fmt(proteinLoss,0)+' g/24 h':'non calcolabile';
+ const nBalText=Number.isFinite(z.balance)?signedValue(z.balance,1)+' g N/24 h':'non calcolabile';
+ const pBalText=Number.isFinite(z.proteinBalance)?signedValue(z.proteinBalance,0)+' g/24 h':'non calcolabile';
+ $('chartSummaryText').value='Giorno ICU '+p.day+'. Input nutrizionale nelle 24 h: '+kcalText+', proteine '+proteinText+' ('+nInputText+'). Perdita azotata totale: '+nLossText+'; perdita proteica equivalente: '+pLossText+'. Bilancio azotato: '+nBalText+'; bilancio proteico equivalente: '+pBalText+'. Classificazione del catabolismo: '+c+' ('+detail+'), basata sulla perdita azotata totale e non sul bilancio azotato.';
+}
+async function copyClinicalSummary(){
+ const el=$('chartSummaryText'),status=$('copySummaryStatus');
+ if(!el||!el.value.trim()){if(status)status.textContent='Riepilogo non disponibile';return;}
+ try{
+   if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(el.value);
+   else{el.focus();el.select();document.execCommand('copy');el.setSelectionRange(0,0);}
+   if(status)status.textContent='Copiato';
+ }catch(e){
+   el.focus();el.select();
+   if(status)status.textContent='Testo selezionato: Ctrl+C';
+ }
 }
 function calcCalorimetry(){
   const vo2=n('vo2'), vco2=n('vco2'), un=n('calUN');
